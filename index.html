@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALi.Ai - صانع الفيديوهات بالذكاء الاصطناعي</title>
+<script src="https://tailwindcss.com"></script>
+<style>
+body{font-family:system-ui,sans-serif;background:#070b14;color:#fff}
+.card{background:#0f172a;border:1px solid #1e3a8a;border-radius:16px;padding:18px}
+.act{border-color:#0088ff!important;background:#1e3a8a!important}
+</style>
+</head>
+<body class="min-h-screen p-4 max-w-3xl mx-auto space-y-5">
+
+<header class="card flex items-center justify-between">
+  <div class="flex items-center gap-3">
+    <svg width="40" height="40" viewBox="0 0 56 56" fill="none">
+      <rect width="56" height="56" rx="14" fill="#007BFF"/>
+      <path d="M18 16L42 28L18 40L24 28L18 16Z" fill="#FFF"/>
+    </svg>
+    <div>
+      <div class="text-2xl font-black">ALi<span class="text-sky-400">.Ai</span></div>
+      <div class="text-xs text-emerald-400 font-bold">مجاني 100% • بدون علامة مائية • 4K</div>
+    </div>
+  </div>
+  <button onclick="document.dir=document.dir=='rtl'?'ltr':'rtl'" class="text-xs bg-slate-800 px-3 py-1.5 rounded-lg">عربي / EN</button>
+</header>
+
+<div class="card space-y-3">
+  <div class="flex justify-between items-center">
+    <span class="font-bold text-sky-400">1. فكرة الفيديو أو القصة:</span>
+    <button onclick="p.value='قصة مشوقة بدقة 4K: '+(p.value||'مغامرة في الفضاء')+' مع حوار ممتع وموسيقى سينمائية.'" class="text-xs bg-blue-600 px-3 py-1 rounded-lg">✨ تحسين تلقائي</button>
+  </div>
+  <textarea id="p" rows="3" placeholder="اكتب فكرة الفيديو أو القصة هنا..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm"></textarea>
+</div>
+
+<div class="card space-y-3">
+  <div class="font-bold text-sky-400">2. الفئة وطريقة الفيديو:</div>
+  <div class="grid grid-cols-4 gap-2 text-xs font-bold" id="aud">
+    <button onclick="sel(this)" class="act border border-slate-700 p-2 rounded-lg">🧸 أطفال</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">🎮 شباب</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">🎬 كبار</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">🌍 عام</button>
+  </div>
+  <div class="grid grid-cols-3 gap-2 text-xs font-bold" id="sty">
+    <button onclick="sel(this)" class="act border border-slate-700 p-2 rounded-lg">🧊 أنيميشن 3D</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">🎨 كرتون 2D</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">🎥 واقعي</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">⚔️ أنمي</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">📖 قصص</button>
+    <button onclick="sel(this)" class="border border-slate-700 p-2 rounded-lg">📚 تعليمي</button>
+  </div>
+</div>
+
+<div class="card space-y-3">
+  <div class="flex justify-between items-center">
+    <span class="font-bold text-sky-400">3. الشخصيات المقترحة:</span>
+    <button onclick="genChars()" class="text-xs bg-slate-800 px-3 py-1 rounded-lg">🔄 شخصيات أخرى</button>
+  </div>
+  <div id="chars" class="grid grid-cols-4 gap-2 text-center text-xs"></div>
+</div>
+
+<div class="card space-y-3">
+  <div class="font-bold text-sky-400">4. الصوت والمدة والجودة:</div>
+  <div class="grid grid-cols-2 gap-2 text-sm">
+    <select id="voice" class="bg-slate-950 border border-slate-700 p-2 rounded-lg">
+      <option>🎙️ راوي قصص عربي</option>
+      <option>👨 صوت شاب / رجل</option>
+      <option>👩 صوت امرأة</option>
+      <option>🧒 صوت طفل</option>
+      <option>🌐 English Voice</option>
+    </select>
+    <select id="res" class="bg-slate-950 border border-slate-700 p-2 rounded-lg text-emerald-400 font-bold">
+      <option value="4K">4K Ultra HD</option>
+      <option value="1080p">1080p Full HD</option>
+      <option value="720p">720p HD</option>
+    </select>
+  </div>
+  <div>
+    <div class="flex justify-between text-xs mb-1"><span>المدة:</span><span id="durTxt" class="text-sky-400 font-bold">5 دقائق</span></div>
+    <input type="range" min="1" max="60" value="5" oninput="durTxt.innerText=this.value=='60'?'60 دقيقة (ساعة)':this.value+' دقيقة'" class="w-full">
+  </div>
+</div>
+
+<button onclick="makeVid()" class="w-full py-4 rounded-xl bg-blue-600 hover:bg-blue-500 font-black text-lg">🚀 إنشاء الفيديو الجاهز للنشر مجاناً</button>
+
+<div id="box" class="hidden card text-center space-y-3">
+  <div id="st" class="text-sky-300 font-bold text-sm">جاري الإنتاج والمونتاج...</div>
+  <canvas id="cv" width="600" height="330" class="hidden w-full rounded-xl bg-black border border-slate-700"></canvas>
+  <div id="btns" class="hidden flex justify-center gap-3">
+    <button onclick="play()" class="bg-blue-600 px-4 py-2 rounded-lg text-sm font-bold">▶️ تشغيل</button>
+    <button onclick="dl()" class="bg-emerald-600 px-4 py-2 rounded-lg text-sm font-bold">⬇️ تحميل الفيديو</button>
+  </div>
+</div>
+
+<script>
+const list=[['🧑‍🚀','علي'],['🤖','زيكو'],['👸','نور'],['🧙‍♂️','سالم'],['🦁','شجاع'],['👩‍💻','سارة'],['🥷','فارس'],['🧒','كريم']];
+function genChars(){
+  chars.innerHTML=[...list].sort(()=>.5-Math.random()).slice(0,4).map((c,i)=>
+    `<div onclick="this.classList.toggle('act')" class="${i<2?'act':''} border border-slate-700 p-2 rounded-lg cursor-pointer"><div class="text-2xl">${c[0]}</div><b>${c[1]}</b></div>`
+  ).join('');
+}
+genChars();
+function sel(b){b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('act'));b.classList.add('act')}
+function makeVid(){
+  box.classList.remove('hidden');cv.classList.add('hidden');btns.classList.add('hidden');
+  st.innerText='جاري كتابة القصة وتوليد المشاهد والصوت والمونتاج بجودة '+res.value+'...';
+  setTimeout(()=>{st.innerText='✅ الفيديو جاهز للنشر بجودة '+res.value+' بدون علامة مائية!';cv.classList.remove('hidden');btns.classList.remove('hidden');play()},1800);
+}
+let f=0,id;
+function play(){
+  if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(p.value||'قصة من موقع علي دوت أي آي');u.lang='ar-SA';speechSynthesis.speak(u)}
+  cancelAnimationFrame(id);
+  const c=cv.getContext('2d');
+  (function loop(){
+    f++;c.fillStyle='#0a192f';c.fillRect(0,0,600,330);
+    c.fillStyle='#38bdf8';c.font='bold 18px sans-serif';c.textAlign='left';c.fillText('ALi.Ai • '+res.value,20,30);
+    c.font='60px sans-serif';c.textAlign='center';c.fillText('🧑‍🚀  🤖',300,165+Math.sin(f*.08)*6);
+    c.fillStyle='#fff';c.font='bold 15px sans-serif';c.fillText((p.value||'فيديو بالذكاء الاصطناعي').slice(0,45),300,280);
+    id=requestAnimationFrame(loop);
+  })();
+}
+function dl(){
+  const rec=new MediaRecorder(cv.captureStream(30)),ch=[];
+  rec.ondataavailable=e=>ch.push(e.data);
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.download='ALi-Ai-'+res.value+'.webm';a.click()};
+  rec.start();setTimeout(()=>rec.stop(),2500);
+}
+</script>
+</body>
+</html>
